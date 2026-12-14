@@ -278,6 +278,8 @@ class _PinSetEditorPageState extends State<PinSetEditorPage> {
     },
   ),
 ),
+            ],
+          ),
         CardTile(
           padding: EdgeInsets.zero,
           child: TvFocusRing(
