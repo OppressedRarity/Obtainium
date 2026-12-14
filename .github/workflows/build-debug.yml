@@ -1,0 +1,44 @@
+name: Build debug APK
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version: "21"
+          distribution: temurin
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          ndk: 28.2.13676358
+
+      - name: Setup Flutter
+        run: |
+          echo "$PWD/.flutter/bin" >> $GITHUB_PATH
+          .flutter/bin/flutter --version
+
+      - name: Build
+        run: |
+          .flutter/bin/flutter pub get
+          .flutter/bin/flutter build apk \
+            --debug --flavor fdroid \
+            -t lib/main_fdroid.dart
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: obtainium-fdroid-debug
+          retention-days: 14
+          path: build/app/outputs/flutter-apk/app-fdroid-debug.apk
