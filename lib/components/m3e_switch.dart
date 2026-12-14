@@ -169,10 +169,9 @@ class _M3ESwitchPainter extends CustomPainter {
     )!;
     canvas.drawRRect(trackRect, _trackPaint);
 
-    if (t < 0.5) {
-      _borderPaint.color = colorScheme.outline;
-      canvas.drawRRect(trackRect.deflate(2), _borderPaint);
-    }
+    // Track outline — always visible per spec
+    _borderPaint.color = colorScheme.outline;
+    canvas.drawRRect(trackRect.deflate(2), _borderPaint);
 
     // Handle center: x goes from 16 to 36 within the track
     final handleCenter = Offset(
@@ -190,21 +189,25 @@ class _M3ESwitchPainter extends CustomPainter {
 
     // Handle
     final handleR = (pressed ? 28.0 : (t > 0.5 ? 24.0 : 16.0)) / 2;
-    _handlePaint.color =
-        t > 0.5 ? colorScheme.onPrimary : colorScheme.outline;
+    // Handle color: off → onSurfaceVariant, on → primaryContainer
+    // (per spec, handle uses the "selected" container color)
+    final Color baseHandle = t > 0.5
+        ? colorScheme.primaryContainer
+        : colorScheme.onSurfaceVariant;
+    _handlePaint.color = baseHandle;
     canvas.drawCircle(handleCenter, handleR, _handlePaint);
 
-    // Handle icon: X when off, check when on — crossfades with t
+    // Handle icon: X when off (16×16), check when on (16×16)
     if (t < 1.0) {
       final xOpacity = 1.0 - t;
       if (xOpacity > 0.01) {
         _xPath
           ..reset()
-          ..moveTo(handleCenter.dx - 4, handleCenter.dy - 4)
-          ..lineTo(handleCenter.dx + 4, handleCenter.dy + 4)
-          ..moveTo(handleCenter.dx + 4, handleCenter.dy - 4)
-          ..lineTo(handleCenter.dx - 4, handleCenter.dy + 4);
-        _xPaint.color = colorScheme.onSurfaceVariant
+          ..moveTo(handleCenter.dx - 8, handleCenter.dy - 8)
+          ..lineTo(handleCenter.dx + 8, handleCenter.dy + 8)
+          ..moveTo(handleCenter.dx + 8, handleCenter.dy - 8)
+          ..lineTo(handleCenter.dx - 8, handleCenter.dy + 8);
+        _xPaint.color = colorScheme.onSurface
             .withValues(alpha: xOpacity);
         canvas.drawPath(_xPath, _xPaint);
       }
@@ -215,10 +218,10 @@ class _M3ESwitchPainter extends CustomPainter {
       if (checkOpacity > 0.01) {
         _checkPath
           ..reset()
-          ..moveTo(handleCenter.dx - 5, handleCenter.dy)
-          ..lineTo(handleCenter.dx - 1, handleCenter.dy + 4)
-          ..lineTo(handleCenter.dx + 5, handleCenter.dy - 4);
-        _checkPaint.color = colorScheme.primary
+          ..moveTo(handleCenter.dx - 8, handleCenter.dy)
+          ..lineTo(handleCenter.dx - 2, handleCenter.dy + 8)
+          ..lineTo(handleCenter.dx + 8, handleCenter.dy - 8);
+        _checkPaint.color = colorScheme.onPrimaryContainer
             .withValues(alpha: checkOpacity);
         canvas.drawPath(_checkPath, _checkPaint);
       }
