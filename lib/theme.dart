@@ -103,13 +103,13 @@ ThemeData buildObtainiumTheme(
     ),
     listTileTheme: ListTileThemeData(shape: fieldShape),
     chipTheme: const ChipThemeData(shape: StadiumBorder()),
-    // Checkmark on switch thumb when on
+    // Checkmark/cross on switch thumb when on/off
     switchTheme: SwitchThemeData(
       thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
         if (states.contains(WidgetState.selected)) {
           return const Icon(Icons.check, size: 16);
         }
-        return null;
+        return const Icon(Icons.close, size: 16);
       }),
     ),
     focusColor: isTV ? colorScheme.primary.withValues(alpha: 0.4) : null,
