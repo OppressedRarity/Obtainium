@@ -265,22 +265,19 @@ class _PinSetEditorPageState extends State<PinSetEditorPage> {
                 ),
               ),
               ConnectedCard(
-                isFirst: false,
-                isLast: true,
-                color: colorScheme.surfaceContainerLow,
-                child: ToggleTile(
-                  label: tr('includeSubdomains'),
-                  subtitle: Text(tr('includeSubdomainsHelp')),
-                  value: _hosts[i].includeSubdomains,
-                  onChanged: hapticSwitchOnChanged(
-                    context,
-                    (value) =>
-                        setState(() => _hosts[i].includeSubdomains = value),
-                  ),
-                ),
-              ),
-            ],
-          ),
+  isFirst: false,
+  isLast: true,
+  color: colorScheme.surfaceContainerLow,
+  child: ToggleTile(
+    label: tr('includeSubdomains'),
+    subtitle: Text(tr('includeSubdomainsHelp')),
+    value: _hosts[i].includeSubdomains,
+    onChanged: (value) {
+      context.read<SettingsProvider>().lightImpact();
+      setState(() => _hosts[i].includeSubdomains = value);
+    },
+  ),
+),
         CardTile(
           padding: EdgeInsets.zero,
           child: TvFocusRing(
